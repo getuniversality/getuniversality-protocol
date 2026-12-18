@@ -1,0 +1,58 @@
+/* ==========================================================================
+   TOKENS - the ONLY file in the project that may contain colour literals.
+   Palette provenance (all sampled from supplied brand assets, none invented):
+     --color-accent  #fb7f01  mean RGB of 392,868 solid-orange pixels (r>235, 100<g<160, b<40)
+                              in brand/LOGO UNIVERSALITY PNG.png (RGB colour-type 2, opaque 2000x2000)
+     --color-fg      #fcfcfb  mean RGB of 282,952 near-white globe pixels (all channels >240), same file
+     --color-bg      #000000  dominant pixel of that file (3,265,711 of 4,000,000 px are 0,0,0) and the
+                              pure-black RGB under the 3,228,783 fully-transparent px of the alpha logo
+     --color-cool    #0346ad  mean RGB of 2,893 deep-blue sky pixels (r<16, 64<=g<80, 150<b<190)
+                              in reference/UNIVERSALITY 1.jpg.jpeg
+   Alpha logo (LOGO UNIVERSALITY PNG...png) is IHDR colour-type 6; alpha buckets of 32:
+   [3269974, 3257, 2353, 2250, 2136, 2446, 3150, 714434] -> every transparent pixel is pure black,
+   so all resizes in scripts/build.mjs are done in PREMULTIPLIED space.
+   Every other shade below is derived with color-mix() from these four, never a new hex.
+   Structural values (radius, gutter, column, gaps, type scale) come from the studied reference
+   page's theme: --radius 4px, --radius-lg 8px, --pill-radius 9px, column 1100px, gutter 16px,
+   gap 12px, touch target 44px.
+   ========================================================================== */
+:root {
+  --color-accent: #fb7f01;
+  --color-fg: #fcfcfb;
+  --color-bg: #000000;
+  --color-cool: #0346ad;
+
+  --color-accent-hover: color-mix(in srgb, var(--color-accent) 80%, var(--color-fg));
+  --color-accent-dim: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  --color-accent-glow: color-mix(in srgb, var(--color-accent) 32%, transparent);
+  --color-card: color-mix(in srgb, var(--color-fg) 1.6%, var(--color-bg));
+  --color-card-hover: color-mix(in srgb, var(--color-fg) 0.5%, var(--color-bg));
+  --color-border: color-mix(in srgb, var(--color-fg) 16%, var(--color-bg));
+  --color-text: var(--color-fg);
+  --color-text-2: color-mix(in srgb, var(--color-fg) 71%, var(--color-bg));
+  --color-text-muted: color-mix(in srgb, var(--color-fg) 58%, var(--color-bg));
+  --color-on-accent: var(--color-bg);
+  --color-up: var(--color-accent);
+  --color-down: color-mix(in srgb, var(--color-cool) 45%, var(--color-fg));
+  --color-skel: color-mix(in srgb, var(--color-fg) 8%, var(--color-bg));
+  --color-skel-hi: color-mix(in srgb, var(--color-fg) 15%, var(--color-bg));
+  --color-scrim: color-mix(in srgb, var(--color-bg) 72%, transparent);
+
+  --radius: 4px;
+  --radius-lg: 8px;
+  --pill-radius: 9px;
+  --col: 1100px;
+  --gutter: 16px;
+  --gap: 12px;
+  --touch: 44px;
+
+  --font: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  /* motion: reference shell.js uses 0.1s-0.15s ease for colour/border, 0.22-0.3s ease for transforms,
+     0.8s ease-out for fade-ins, 240s ease-in-out for the sky drift. Matched below. */
+  --ease: ease;
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --dur-slow: 800ms;
+}

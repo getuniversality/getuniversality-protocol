@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universality</title>
+  <meta name="description" content="Universality: shared learning on Solana, with live market data.">
+  <meta property="og:title" content="Universality">
+  <meta property="og:description" content="Shared learning on Solana, with live market data.">
+  <meta property="og:image" content="brand/logo-512.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="brand/logo-180.png">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/fx.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div id="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="top-bar">
+    <a class="brand" href="#" aria-label="Universality, back to top">
+      <img class="brand-logo" src="brand/logo-192.png" width="44" height="44" alt="">
+      <span class="brand-name">Universality</span>
+    </a>
+    <nav class="social" id="social" aria-label="Social links"></nav>
+  </div>
+  <div class="ca" id="ca" data-ca-exempt aria-label="Contract address"></div>
+</header>
+
+<main class="fd">
+  <!-- Title screen -->
+  <header class="hero" id="hero" data-pause-offscreen>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="orbit" aria-hidden="true">
+      <span class="ring ring-a" data-depth="0.35"></span>
+      <span class="ring ring-b" data-depth="0.6"></span>
+    </div>
+    <div class="hero-logo-wrap" data-depth="1">
+      <img class="hero-logo" id="hero-logo" src="brand/logo-512.png" srcset="brand/logo-512.png 1x, brand/logo-1024.png 2x" width="240" height="240" alt="Universality globe mark">
+    </div>
+    <div class="hero-copy" data-depth="0.25">
+      <div class="mission" data-split>Knowledge belongs in many hands</div>
+      <h1 class="brand-h1" data-split>Universality</h1>
+      <p class="what" data-split>A gathering spot where learners convert discoveries into shared tools, plus a live ticker tracking Solana’s top-boosted coins.</p>
+      <p class="facts" data-split>Anchored to Solana. No wallet request will ever appear.</p>
+
+      <div class="search" role="search">
+        <label class="search-label" for="q">Paste any address to compare it</label>
+        <div class="search-box">
+          <span class="ico" aria-hidden="true" id="q-ico"></span>
+          <input id="q" class="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="A Solana or 0x-style address" aria-controls="q-res">
+        </div>
+        <div class="results" id="q-res" hidden aria-live="polite"></div>
+      </div>
+
+      <div class="start-row">
+        <a class="btn" data-magnetic href="#path" id="path-btn" aria-controls="path" aria-expanded="false">Pick a path</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Path chooser -->
+  <section id="path" aria-labelledby="path-h" tabindex="-1" hidden>
+    <div class="head"><h2 id="path-h">Which door fits you best?</h2></div>
+    <p class="lede">Select one. Each opens a matching region below.</p>
+    <div class="goals" id="goals"></div>
+    <div class="answer" id="answer" hidden aria-live="polite"></div>
+  </section>
+
+  <!-- Menu tiles -->
+  <nav class="menu" id="menu" aria-label="Sections of this page"></nav>
+
+  <!-- Market board -->
+  <section id="market" aria-labelledby="market-h" data-reveal>
+    <div class="head">
+      <h2 id="market-h"><span data-words>Market board</span><span class="head-sub">Solana coins collecting heaviest boosting, auto-refreshed</span></h2>
+      <span class="pill" id="status" role="status"><i class="dot" aria-hidden="true"></i><span id="status-text">Connecting</span></span>
+    </div>
+    <div class="ticker" id="ticker" aria-label="Live ticker" data-spot data-pause-offscreen><div class="ticker-track" id="ticker-track"></div></div>
+    <div class="board" id="board" role="table" aria-label="Market board">
+      <div class="row row-head" role="row">
+        <span role="columnheader">#</span><span role="columnheader">Token</span><span role="columnheader" class="r">Price</span>
+        <span role="columnheader" class="r">24h</span><span role="columnheader" class="r vol">Volume</span><span role="columnheader" class="r liq">Liquidity</span>
+      </div>
+      <div id="rows"></div>
+    </div>
+    <p class="note" id="market-note" hidden></p>
+  </section>
+
+  <!-- Stat strip: computed only from the rows above -->
+  <section id="stats" aria-labelledby="stats-h">
+    <div class="head"><h2 id="stats-h"><span data-words>Board at a glance</span><span class="head-sub">Computed only from the coins listed above</span></h2></div>
+    <div class="stats" id="stat-grid"></div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="deep" aria-labelledby="feat-h">
+    <span class="deco deco-a" aria-hidden="true" data-parallax="-0.12"></span>
+    <div class="head"><h2 id="feat-h"><span data-words>What is built in</span><span class="head-sub">Eight working parts</span></h2></div>
+    <div class="feats" id="feats" role="list"></div>
+  </section>
+
+  <div class="band band-a" aria-hidden="true" data-pause-offscreen><div class="band-track" id="band-a"></div></div>
+
+  <!-- How it works -->
+  <section id="how" aria-labelledby="how-h">
+    <div class="head"><h2 id="how-h"><span data-words>How the board fills</span><span class="head-sub">Four moves, repeated on a timer</span></h2></div>
+    <ol class="steps" id="steps">
+      <li class="rail" aria-hidden="true"><span class="rail-fill"></span></li>
+    </ol>
+  </section>
+
+  <!-- Token and channels -->
+  <section id="token" class="deep" aria-labelledby="tok-h">
+    <span class="deco deco-b" aria-hidden="true" data-parallax="0.16"></span>
+    <div class="head"><h2 id="tok-h"><span data-words>Token and channels</span><span class="head-sub">Each piece switches on once it is stated</span></h2></div>
+    <div class="tok">
+      <article class="tcard gb" data-reveal data-pause-offscreen>
+        <h3>Contract</h3>
+        <p id="tok-ca-line"></p>
+        <div class="ca ca-card" id="ca2" data-ca-exempt aria-label="Contract address"></div>
+      </article>
+      <div class="tsoc" id="tsoc"></div>
+    </div>
+  </section>
+
+  <div class="band band-b" aria-hidden="true" data-pause-offscreen><div class="band-track" id="band-b"></div></div>
+
+  <!-- Pillars -->
+  <section aria-labelledby="pillars-h" data-reveal>
+    <div class="head"><h2 id="pillars-h"><span data-words>Habits behind it all</span><span class="head-sub">Four routines shaping the effort</span></h2></div>
+    <div class="cards" id="cards" role="list"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="head"><h2 id="faq-h"><span data-words>Questions, answered plainly</span></h2></div>
+    <div class="faq" id="faq-list"></div>
+  </section>
+
+  <!-- Final call -->
+  <section id="cta" class="cta gb" aria-labelledby="cta-h" data-reveal data-pause-offscreen>
+    <h2 id="cta-h"><span data-words>Keep the board in view.</span></h2>
+    <p id="cta-line"></p>
+    <div class="cta-row">
+      <a class="btn" data-magnetic href="#market">Back to the board</a>
+      <button class="btn ghost" id="cta-copy" type="button" data-magnetic></button>
+    </div>
+  </section>
+
+  <p class="privacy">Visitors leave no trace here. Figures arrive from public feeds directly inside the browser.</p>
+</main>
+</body>
+</html>

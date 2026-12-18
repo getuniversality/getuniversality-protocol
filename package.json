@@ -1,0 +1,13 @@
+{
+  "name": "universality",
+  "version": "0.1.0",
+  "description": "Universality: knowledge, tools and a live Solana market board.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/prove.mjs",
+    "dev": "node scripts/serve.mjs"
+  }
+}
